@@ -204,6 +204,22 @@ public:
     // current amplitude value to be displayed in VU meter
     float v = 0.0F;
 
+    // Sets the amplitude to display and repaints only when the number of lit
+    // LEDs changes. Repainting on every UI timer tick, even when the meter is
+    // unchanged, makes the whole editor flash in some hosts (e.g. Bitwig on
+    // Windows with JUCE's Direct2D renderer).
+    void setValue(float newValue) {
+        v = newValue;
+        const int index = (this->*ampToStripeIndex)(newValue);
+        if (index != lastIndex) {
+            lastIndex = index;
+            repaint();
+        }
+    }
+
+    // stripe index currently on screen (-1 until the first update)
+    int lastIndex = -1;
+
     VuMeterBase(int maxdB);
     ~VuMeterBase();
 

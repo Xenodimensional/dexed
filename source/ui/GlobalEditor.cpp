@@ -374,13 +374,11 @@ void GlobalEditor::updateDisplay() {
 }
 
 void GlobalEditor::updatePitchPos(int pos) {
-    pitchEnvDisplay->vPos = pos;
-    pitchEnvDisplay->repaint();
+    pitchEnvDisplay->setPosition((char) pos);
 }
 
 void GlobalEditor::updateVu(float f) {
-    vuOutput->v = f;
-    vuOutput->repaint();
+    vuOutput->setValue(f);
 #ifdef IMPLEMENT_MidiMonitor
     midiMonitor->repaint();
 #endif //IMPLEMENT_MidiMonitor

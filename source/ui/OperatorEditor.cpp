@@ -258,8 +258,7 @@ void OperatorEditor::resized() {
 //[MiscUserCode] You can add your own definitions of your custom methods or any other code here...
 
 void OperatorEditor::updateGain(float v) {
-    vu->v = v;
-    vu->repaint();
+    vu->setValue(v);
 }
 
 void OperatorEditor::updateDisplay() {
@@ -267,8 +266,7 @@ void OperatorEditor::updateDisplay() {
 
 
 void OperatorEditor::updateEnvPos(char pos) {
-    envDisplay->vPos = pos;
-    envDisplay->repaint();
+    envDisplay->setPosition(pos);
 }
 
 void OperatorEditor::mouseDown(const MouseEvent &event) {
